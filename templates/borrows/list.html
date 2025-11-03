@@ -1,0 +1,45 @@
+{{define "content"}}
+<h3>借阅记录列表</h3>
+<a href="/borrows/create" class="btn btn-primary">+ 新增借阅</a>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>图书</th>
+            <th>学生</th>
+            <th>借阅日期</th>
+            <th>归还日期</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .Records}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Book.Title}}</td>
+            <td>{{.Student.Name}} ({{.Student.StudentID}})</td>
+            <td>{{.BorrowDate.Format "2006-01-02 15:04:05"}}</td>
+            <td>{{if .ReturnDate}}{{.ReturnDate.Format "2006-01-02 15:04:05"}}{{else}}-{{end}}</td>
+            <td>
+                <span class="status-label status-{{.Status}}">
+                    {{if eq .Status "borrowed"}}已借出{{else}}已归还{{end}}
+                </span>
+            </td>
+            <td>
+                <a href="/borrows/detail?id={{.ID}}" class="btn btn-primary">详情</a>
+                {{if eq .Status "borrowed"}}
+                <a href="/borrows/return?id={{.ID}}" class="btn btn-success" onclick="return confirm('确定要归还这本书吗？')">归还</a>
+                {{end}}
+                <a href="/borrows/delete?id={{.ID}}" class="btn btn-danger" onclick="return confirm('确定要删除这条借阅记录吗？')">删除</a>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="7" style="text-align: center;">暂无借阅记录</td>
+        </tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}

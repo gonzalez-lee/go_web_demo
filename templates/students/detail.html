@@ -1,0 +1,34 @@
+{{define "content"}}
+<h3>学生详情</h3>
+
+<div style="max-width: 600px;">
+    <div class="form-group">
+        <label>ID:</label>
+        <input type="text" value="{{.Student.ID}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>姓名:</label>
+        <input type="text" value="{{.Student.Name}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>学生ID:</label>
+        <input type="text" value="{{.Student.StudentID}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>邮箱:</label>
+        <input type="text" value="{{.Student.Email}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>电话:</label>
+        <input type="text" value="{{.Student.Phone}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>创建时间:</label>
+        <input type="text" value="{{.Student.CreatedAt.Format "2006-01-02 15:04:05"}}" disabled>
+    </div>
+    <div style="margin-top: 20px;">
+        <a href="/students/edit?id={{.Student.ID}}" class="btn btn-warning">编辑</a>
+        <a href="/students" class="btn btn-primary">返回列表</a>
+    </div>
+</div>
+{{end}}

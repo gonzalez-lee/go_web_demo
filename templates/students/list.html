@@ -1,0 +1,39 @@
+{{define "content"}}
+<h3>学生列表</h3>
+<a href="/students/create" class="btn btn-primary">+ 新增学生</a>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>姓名</th>
+            <th>学生ID</th>
+            <th>邮箱</th>
+            <th>电话</th>
+            <th>创建时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .Students}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.StudentID}}</td>
+            <td>{{.Email}}</td>
+            <td>{{.Phone}}</td>
+            <td>{{.CreatedAt.Format "2006-01-02 15:04:05"}}</td>
+            <td>
+                <a href="/students/detail?id={{.ID}}" class="btn btn-primary">详情</a>
+                <a href="/students/edit?id={{.ID}}" class="btn btn-warning">编辑</a>
+                <a href="/students/delete?id={{.ID}}" class="btn btn-danger" onclick="return confirm('确定要删除这个学生吗？')">删除</a>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="7" style="text-align: center;">暂无学生数据</td>
+        </tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}
