@@ -1,0 +1,46 @@
+{{define "content"}}
+<h3>{{if .Student.ID}}编辑学生{{else}}创建学生{{end}}</h3>
+
+<form method="POST" action="{{if .Student.ID}}/students/update{{else}}/students/store{{end}}">
+    {{if .Student.ID}}
+    <input type="hidden" name="id" value="{{.Student.ID}}">
+    {{end}}
+
+    <div class="form-group">
+        <label>姓名</label>
+        <input type="text" name="name" value="{{.Student.Name}}" required placeholder="请输入姓名">
+        {{if .Errors.name}}
+        <div class="error-message">{{.Errors.name}}</div>
+        {{end}}
+    </div>
+
+    <div class="form-group">
+        <label>学生ID</label>
+        <input type="text" name="student_id" value="{{.Student.StudentID}}" required placeholder="请输入学生ID">
+        {{if .Errors.student_id}}
+        <div class="error-message">{{.Errors.student_id}}</div>
+        {{end}}
+    </div>
+
+    <div class="form-group">
+        <label>邮箱</label>
+        <input type="email" name="email" value="{{.Student.Email}}" required placeholder="请输入邮箱">
+        {{if .Errors.email}}
+        <div class="error-message">{{.Errors.email}}</div>
+        {{end}}
+    </div>
+
+    <div class="form-group">
+        <label>电话</label>
+        <input type="text" name="phone" value="{{.Student.Phone}}" placeholder="请输入电话">
+        {{if .Errors.phone}}
+        <div class="error-message">{{.Errors.phone}}</div>
+        {{end}}
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button type="submit" class="btn btn-primary">{{if .Student.ID}}更新{{else}}创建{{end}}</button>
+        <a href="/students" class="btn">取消</a>
+    </div>
+</form>
+{{end}}

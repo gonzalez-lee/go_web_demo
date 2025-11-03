@@ -1,0 +1,39 @@
+{{define "content"}}
+<h3>图书列表</h3>
+<a href="/books/create" class="btn btn-primary">+ 新增图书</a>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>书名</th>
+            <th>作者</th>
+            <th>ISBN</th>
+            <th>数量</th>
+            <th>创建时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .Books}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Title}}</td>
+            <td>{{.Author}}</td>
+            <td>{{.ISBN}}</td>
+            <td>{{.Quantity}}</td>
+            <td>{{.CreatedAt.Format "2006-01-02 15:04:05"}}</td>
+            <td>
+                <a href="/books/detail?id={{.ID}}" class="btn btn-primary">详情</a>
+                <a href="/books/edit?id={{.ID}}" class="btn btn-warning">编辑</a>
+                <a href="/books/delete?id={{.ID}}" class="btn btn-danger" onclick="return confirm('确定要删除这本书吗？')">删除</a>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="7" style="text-align: center;">暂无图书数据</td>
+        </tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}

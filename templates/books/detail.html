@@ -1,0 +1,34 @@
+{{define "content"}}
+<h3>图书详情</h3>
+
+<div style="max-width: 600px;">
+    <div class="form-group">
+        <label>ID:</label>
+        <input type="text" value="{{.Book.ID}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>书名:</label>
+        <input type="text" value="{{.Book.Title}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>作者:</label>
+        <input type="text" value="{{.Book.Author}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>ISBN:</label>
+        <input type="text" value="{{.Book.ISBN}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>数量:</label>
+        <input type="text" value="{{.Book.Quantity}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>创建时间:</label>
+        <input type="text" value="{{.Book.CreatedAt.Format "2006-01-02 15:04:05"}}" disabled>
+    </div>
+    <div style="margin-top: 20px;">
+        <a href="/books/edit?id={{.Book.ID}}" class="btn btn-warning">编辑</a>
+        <a href="/books" class="btn btn-primary">返回列表</a>
+    </div>
+</div>
+{{end}}

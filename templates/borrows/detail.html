@@ -1,0 +1,49 @@
+{{define "content"}}
+<h3>借阅记录详情</h3>
+
+<div style="max-width: 600px;">
+    <div class="form-group">
+        <label>ID:</label>
+        <input type="text" value="{{.Record.ID}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>图书名称:</label>
+        <input type="text" value="{{.Record.Book.Title}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>作者:</label>
+        <input type="text" value="{{.Record.Book.Author}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>ISBN:</label>
+        <input type="text" value="{{.Record.Book.ISBN}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>学生姓名:</label>
+        <input type="text" value="{{.Record.Student.Name}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>学生ID:</label>
+        <input type="text" value="{{.Record.Student.StudentID}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>邮箱:</label>
+        <input type="text" value="{{.Record.Student.Email}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>借阅日期:</label>
+        <input type="text" value="{{.Record.BorrowDate.Format "2006-01-02 15:04:05"}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>归还日期:</label>
+        <input type="text" value="{{if .Record.ReturnDate}}{{.Record.ReturnDate.Format "2006-01-02 15:04:05"}}{{else}}-{{end}}" disabled>
+    </div>
+    <div class="form-group">
+        <label>状态:</label>
+        <input type="text" value="{{if eq .Record.Status "borrowed"}}已借出{{else}}已归还{{end}}" disabled>
+    </div>
+    <div style="margin-top: 20px;">
+        <a href="/borrows" class="btn btn-primary">返回列表</a>
+    </div>
+</div>
+{{end}}

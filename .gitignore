@@ -1,0 +1,41 @@
+# 二进制文件
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go生成文件
+__pycache__/
+*.pyc
+
+# 数据库文件
+library.db
+library.db-journal
+
+# 日志文件
+*.log
+logs/
+
+# 配置文件
+.env
+.config
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 测试文件
+_test.go
+.testcoverage
+
+# 临时文件
+.tmp
+.cache/
